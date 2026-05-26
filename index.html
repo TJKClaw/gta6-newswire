@@ -31,11 +31,35 @@
             --text-muted: #9a94b0;
             --text-dim: #6b6390;
             --border: rgba(255, 255, 255, 0.06);
-            --max-w: 800px;
+            --max-w: 1100px;
             --radius: 6px;
         }
 
         html { scroll-behavior: smooth; }
+
+        /* ── FULL WIDTH BACKGROUND DECORATIONS ── */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 320px;
+            height: 100vh;
+            background: radial-gradient(ellipse 400px 100% at 0% 50%, rgba(224, 43, 69, 0.08) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
+        body::after {
+            content: '';
+            position: fixed;
+            top: 20%;
+            right: 0;
+            width: 280px;
+            height: 60vh;
+            background: radial-gradient(ellipse 300px 100% at 100% 50%, rgba(224, 43, 69, 0.05) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
 
         body {
             font-family: 'Figtree', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
@@ -105,17 +129,36 @@
         @media (max-width: 600px) {
             .nav-link-text { display: none; }
         }
+/* ── HERO ── */
+    .hero {
+        position: relative;
+        padding: 140px 40px 80px;
+        max-width: var(--max-w);
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 64px;
+        align-items: start;
+    }
 
-        /* ── HERO ── */
-        .hero {
-            padding: 140px 24px 80px;
-            max-width: var(--max-w);
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 48px;
-            align-items: start;
+    /* Large decorative "VI" watermark on desktop */
+    @media (min-width: 1100px) {
+        .hero::after {
+            content: 'VI';
+            position: absolute;
+            right: -40px;
+            top: -60px;
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: clamp(200px, 20vw, 400px);
+            font-weight: 900;
+            color: rgba(224, 43, 69, 0.04);
+            line-height: 1;
+            pointer-events: none;
+            z-index: -1;
+            letter-spacing: -10px;
+            user-select: none;
         }
+    }
         .hero-left { }
         .hero-tag {
             display: inline-block;
@@ -260,7 +303,7 @@
         .pull-quote {
             max-width: var(--max-w);
             margin: 0 auto;
-            padding: 40px 24px 60px;
+            padding: 40px 40px 60px;
             border-top: 1px solid var(--border);
         }
         .pull-quote blockquote {
@@ -276,7 +319,7 @@
         .pull-quote blockquote strong { color: var(--text); font-weight: 700; font-style: normal; }
 
         /* ── SECTIONS ── */
-        section { padding: 60px 24px; }
+        section { padding: 80px 40px; }
         .section-inner { max-width: var(--max-w); margin: 0 auto; }
 
         .section-hdr {
@@ -300,6 +343,17 @@
             color: var(--red);
             line-height: 1;
             opacity: 0.3;
+        }
+
+        @media (min-width: 1100px) {
+            .section-hdr { position: relative; }
+            .section-hdr .numeral {
+                position: absolute;
+                right: -80px;
+                top: -12px;
+                font-size: clamp(80px, 10vw, 140px);
+                opacity: 0.06;
+            }
         }
 
         /* ── TRUST LADDER — replaces card grid ── */
@@ -513,7 +567,7 @@
         /* ── FOOTER ── */
         footer {
             border-top: 1px solid var(--border);
-            padding: 40px 24px;
+            padding: 40px 40px;
             text-align: center;
         }
         .footer-inner { max-width: var(--max-w); margin: 0 auto; }
@@ -540,12 +594,27 @@
         }
         .footer-links a:hover { color: var(--text); }
 
-        @media (max-width: 600px) {
-            section { padding: 40px 20px; }
+        /* ── RESPONSIVE ── */
+        @media (max-width: 1100px) {
+            .section-hdr .numeral { position: static; }
+        }
+        @media (max-width: 700px) {
+            .hero { grid-template-columns: 1fr; gap: 32px; }
+            .hero { padding: 120px 24px 60px; }
+            section { padding: 48px 20px; }
+            .pull-quote { padding: 32px 20px 40px; }
+            footer { padding: 32px 20px; }
+            .subscribe-block { padding: 32px 20px; }
             .subscribe-form { flex-direction: column; }
             .subscribe-form button { width: 100%; }
             .dash-row { grid-template-columns: 1fr; }
-            .subscribe-block { padding: 32px 20px; }
+            .issue { padding: 24px 20px; }
+        }
+        @media (max-width: 600px) {
+            .trust-rung { grid-template-columns: 40px 1fr; }
+            .trust-rung .badge { display: none; }
+            .source-row .tag { display: none; }
+            .nav-link-text { display: none; }
         }
     </style>
 </head>
